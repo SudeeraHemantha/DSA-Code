@@ -1,0 +1,42 @@
+import java.util.Scanner;
+
+// Node class for Linked List
+class Node {
+    int data;
+    Node next;
+    Node(int data) { this.data = data; }
+}
+
+public class ListStack {
+    Node top; // top of stack
+
+    // Push element onto stack
+    void push(int value) {
+        Node newNode = new Node(value);
+        newNode.next = top;
+        top = newNode;
+    }
+
+    // Pop element from stack
+    int pop() {
+        if (top == null) throw new RuntimeException("Stack is empty!");
+        int value = top.data;
+        top = top.next;
+        return value;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ListStack stack = new ListStack();
+
+        System.out.print("Enter number of elements to push: ");
+        int n = sc.nextInt();
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter element: ");
+            stack.push(sc.nextInt());
+        }
+
+        System.out.println("Popped element: " + stack.pop());
+    }
+}

@@ -1,0 +1,42 @@
+import java.util.Scanner;
+
+// Node for Linked List
+class QNode {
+    int data;
+    QNode next;
+    QNode(int data) { this.data = data; }
+}
+
+public class ListQueue {
+    QNode front, rear;
+
+    void enqueue(int value) {
+        QNode newNode = new QNode(value);
+        if (rear != null) rear.next = newNode;
+        rear = newNode;
+        if (front == null) front = rear;
+    }
+
+    int dequeue() {
+        if (front == null) throw new RuntimeException("Queue is empty!");
+        int value = front.data;
+        front = front.next;
+        if (front == null) rear = null;
+        return value;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ListQueue q = new ListQueue();
+
+        System.out.print("Enter number of elements to enqueue: ");
+        int n = sc.nextInt();
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter element: ");
+            q.enqueue(sc.nextInt());
+        }
+
+        System.out.println("Dequeued element: " + q.dequeue());
+    }
+}

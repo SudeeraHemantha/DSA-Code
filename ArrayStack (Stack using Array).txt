@@ -1,0 +1,36 @@
+import java.util.Scanner;
+
+public class ArrayStack {
+    int[] stack;
+    int top = -1;
+
+    ArrayStack(int size) {
+        stack = new int[size];
+    }
+
+    void push(int value) {
+        if (top == stack.length - 1) throw new RuntimeException("Stack overflow!");
+        stack[++top] = value;
+    }
+
+    int pop() {
+        if (top == -1) throw new RuntimeException("Stack underflow!");
+        return stack[top--];
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter stack size: ");
+        ArrayStack stack = new ArrayStack(sc.nextInt());
+
+        System.out.print("Enter number of elements to push: ");
+        int n = sc.nextInt();
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter element: ");
+            stack.push(sc.nextInt());
+        }
+
+        System.out.println("Popped element: " + stack.pop());
+    }
+}

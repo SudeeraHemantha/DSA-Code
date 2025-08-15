@@ -1,0 +1,18 @@
+import java.util.*;
+
+public class FIFODeque {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Deque<Integer> deque = new ArrayDeque<>();
+
+        System.out.print("Enter number of elements to add: ");
+        int n = sc.nextInt();
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter element: ");
+            deque.offer(sc.nextInt()); // FIFO
+        }
+
+        System.out.println("Removed element (FIFO): " + deque.poll());
+    }
+}
